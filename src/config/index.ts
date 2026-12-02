@@ -8,7 +8,7 @@ dotenv.config();
 const envSchema = z.object({
   // Server
   NODE_ENV: z.enum(['development', 'staging', 'production']).default('development'),
-  PORT: z.string().transform(Number).default('3000'),
+  PORT: z.string().default('3000').transform(Number),
   HOST: z.string().default('0.0.0.0'),
   LOG_LEVEL: z.enum(['trace', 'debug', 'info', 'warn', 'error', 'fatal']).default('info'),
 
@@ -18,67 +18,67 @@ const envSchema = z.object({
 
   // Database
   DATABASE_URL: z.string().default('postgresql://scraperx:scraperx@localhost:5432/scraperx'),
-  DATABASE_POOL_SIZE: z.string().transform(Number).default('20'),
-  DATABASE_SSL: z.string().transform(v => v === 'true').default('false'),
+  DATABASE_POOL_SIZE: z.string().default('20').transform(Number),
+  DATABASE_SSL: z.string().default('false').transform(v => v === 'true'),
 
   // Redis
   REDIS_URL: z.string().default('redis://localhost:6379'),
   REDIS_PASSWORD: z.string().optional(),
-  REDIS_DB: z.string().transform(Number).default('0'),
+  REDIS_DB: z.string().default('0').transform(Number),
 
   // Queue
   QUEUE_PREFIX: z.string().default('scraperx'),
-  QUEUE_CONCURRENCY: z.string().transform(Number).default('10'),
+  QUEUE_CONCURRENCY: z.string().default('10').transform(Number),
 
   // Rate Limiting
-  RATE_LIMIT_WINDOW_MS: z.string().transform(Number).default('1000'),
-  RATE_LIMIT_MAX_REQUESTS: z.string().transform(Number).default('10'),
+  RATE_LIMIT_WINDOW_MS: z.string().default('1000').transform(Number),
+  RATE_LIMIT_MAX_REQUESTS: z.string().default('10').transform(Number),
 
   // API Key
   API_KEY_PREFIX: z.string().default('sk_live_'),
-  API_KEY_LENGTH: z.string().transform(Number).default('32'),
-  API_KEY_HASH_ROUNDS: z.string().transform(Number).default('10'),
+  API_KEY_LENGTH: z.string().default('32').transform(Number),
+  API_KEY_HASH_ROUNDS: z.string().default('10').transform(Number),
   API_KEY_HASH_SECRET: z.string().default('scraperx-default-hash-secret'),
 
   // Scraping
-  SCRAPE_TIMEOUT_MS: z.string().transform(Number).default('30000'),
-  SCRAPE_MAX_RETRIES: z.string().transform(Number).default('3'),
-  SCRAPE_RETRY_DELAY_MS: z.string().transform(Number).default('1000'),
+  SCRAPE_TIMEOUT_MS: z.string().default('30000').transform(Number),
+  SCRAPE_MAX_RETRIES: z.string().default('3').transform(Number),
+  SCRAPE_RETRY_DELAY_MS: z.string().default('1000').transform(Number),
 
   // HTTP Engine
   HTTP_USER_AGENT: z.string().default('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'),
 
   // Browser Engine
-  BROWSER_HEADLESS: z.string().transform(v => v === 'true').default('true'),
-  BROWSER_POOL_MIN: z.string().transform(Number).default('2'),
-  BROWSER_POOL_MAX: z.string().transform(Number).default('10'),
-  BROWSER_PAGE_TIMEOUT_MS: z.string().transform(Number).default('30000'),
+  BROWSER_HEADLESS: z.string().default('true').transform(v => v === 'true'),
+  BROWSER_POOL_MIN: z.string().default('2').transform(Number),
+  BROWSER_POOL_MAX: z.string().default('10').transform(Number),
+  BROWSER_PAGE_TIMEOUT_MS: z.string().default('30000').transform(Number),
 
   // Proxy
-  PROXY_ENABLED: z.string().transform(v => v === 'true').default('false'),
+  PROXY_ENABLED: z.string().default('false').transform(v => v === 'true'),
   PROXY_DATACENTER_URL: z.string().optional(),
   PROXY_RESIDENTIAL_URL: z.string().optional(),
   PROXY_MOBILE_URL: z.string().optional(),
 
   // Camoufox
   CAMOUFOX_SERVICE_URL: z.string().default('http://localhost:8000'),
-  CAMOUFOX_ENABLED: z.string().transform(v => v === 'true').default('false'),
+  CAMOUFOX_ENABLED: z.string().default('false').transform(v => v === 'true'),
 
   // MinIO
   MINIO_ENDPOINT: z.string().default('localhost'),
-  MINIO_PORT: z.string().transform(Number).default('9000'),
+  MINIO_PORT: z.string().default('9000').transform(Number),
   MINIO_ACCESS_KEY: z.string().default('minioadmin'),
   MINIO_SECRET_KEY: z.string().default('minioadmin'),
   MINIO_BUCKET_CONTENT: z.string().default('scraperx-content'),
   MINIO_BUCKET_SCREENSHOTS: z.string().default('scraperx-screenshots'),
-  MINIO_USE_SSL: z.string().transform(v => v === 'true').default('false'),
+  MINIO_USE_SSL: z.string().default('false').transform(v => v === 'true'),
 
   // Metrics
-  METRICS_ENABLED: z.string().transform(v => v === 'true').default('true'),
-  METRICS_PORT: z.string().transform(Number).default('9090'),
+  METRICS_ENABLED: z.string().default('true').transform(v => v === 'true'),
+  METRICS_PORT: z.string().default('9090').transform(Number),
 
   // CAPTCHA
-  CAPTCHA_SERVICE_ENABLED: z.string().transform(v => v === 'true').default('false'),
+  CAPTCHA_SERVICE_ENABLED: z.string().default('false').transform(v => v === 'true'),
   TWOCAPTCHA_API_KEY: z.string().optional(),
   ANTICAPTCHA_API_KEY: z.string().optional(),
 });

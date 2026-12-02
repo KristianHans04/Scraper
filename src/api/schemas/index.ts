@@ -55,7 +55,7 @@ export const scrapeOptionsSchema = z.object({
   screenshot: z.boolean().default(false),
   screenshotOptions: screenshotOptionsSchema.optional(),
   pdf: z.boolean().default(false),
-  extract: z.record(z.union([z.string(), z.array(z.string())])).optional(),
+  extract: z.record(z.string(), z.union([z.string(), z.array(z.string())])).optional(),
   blockResources: z.array(z.string()).optional(),
   device: z.string().optional(),
   scenario: z.array(scenarioStepSchema).max(50).optional(),
@@ -70,7 +70,7 @@ export const scrapeOptionsSchema = z.object({
 export const scrapeRequestSchema = z.object({
   url: z.string().url().max(2048),
   method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS']).default('GET'),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   body: z.string().max(1024 * 1024).optional(), // 1MB max body
   options: scrapeOptionsSchema.optional(),
   webhookUrl: z.string().url().max(2048).optional(),
@@ -94,8 +94,8 @@ export const jobIdParamSchema = z.object({
 
 // Pagination query schema
 export const paginationQuerySchema = z.object({
-  page: z.string().transform(Number).pipe(z.number().positive()).default('1'),
-  limit: z.string().transform(Number).pipe(z.number().positive().max(100)).default('20'),
+  page: z.string().default('1').transform(Number).pipe(z.number().positive()),
+  limit: z.string().default('20').transform(Number).pipe(z.number().positive().max(100)),
   status: z.enum(['pending', 'queued', 'running', 'completed', 'failed', 'canceled', 'timeout']).optional(),
 });
 
@@ -109,10 +109,10 @@ export const scrapeResponseSchema = z.object({
   content: z.string().optional(),
   contentType: z.string().optional(),
   contentLength: z.number().optional(),
-  extracted: z.record(z.unknown()).optional(),
+  extracted: z.record(z.string(), z.unknown()).optional(),
   screenshotUrl: z.string().optional(),
   cookies: z.array(cookieSchema).optional(),
-  headers: z.record(z.string()).optional(),
+  headers: z.record(z.string(), z.string()).optional(),
   timing: z.object({
     queuedMs: z.number().optional(),
     processingMs: z.number().optional(),
